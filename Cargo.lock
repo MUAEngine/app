@@ -155,7 +155,7 @@ source = "git+https://github.com/MUAEngine/core?branch=main#150bc3fb8031b9c92973
 [[package]]
 name = "mua-rhi"
 version = "2027.1.0"
-source = "git+https://github.com/MUAEngine/render?branch=main#f351b9e0bb76aee9919c7f5ed005422066b29e4e"
+source = "git+https://github.com/MUAEngine/render?branch=main#acf1cde29b81b5eb25218905378e2510ae81f75a"
 dependencies = [
  "mua-math",
 ]
@@ -163,7 +163,7 @@ dependencies = [
 [[package]]
 name = "mua-rhi-cpu"
 version = "2027.1.0"
-source = "git+https://github.com/MUAEngine/render?branch=main#f351b9e0bb76aee9919c7f5ed005422066b29e4e"
+source = "git+https://github.com/MUAEngine/render?branch=main#acf1cde29b81b5eb25218905378e2510ae81f75a"
 dependencies = [
  "mua-math",
  "mua-rhi",
@@ -172,7 +172,7 @@ dependencies = [
 [[package]]
 name = "mua-rhi-gl"
 version = "2027.1.0"
-source = "git+https://github.com/MUAEngine/render?branch=main#f351b9e0bb76aee9919c7f5ed005422066b29e4e"
+source = "git+https://github.com/MUAEngine/render?branch=main#acf1cde29b81b5eb25218905378e2510ae81f75a"
 dependencies = [
  "glow",
  "khronos-egl",
@@ -185,7 +185,7 @@ dependencies = [
 [[package]]
 name = "mua-sprite"
 version = "2027.1.0"
-source = "git+https://github.com/MUAEngine/render?branch=main#f351b9e0bb76aee9919c7f5ed005422066b29e4e"
+source = "git+https://github.com/MUAEngine/render?branch=main#acf1cde29b81b5eb25218905378e2510ae81f75a"
 dependencies = [
  "mua-math",
  "mua-rhi",

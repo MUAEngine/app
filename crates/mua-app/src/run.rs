@@ -300,6 +300,30 @@ impl App {
 
             {
                 let _scope = profile::scope("app.render");
+
+                // Cleared *before* the game draws, not after. A game that
+                // renders its own 3D into the window — which is what
+                // `RenderContext::device` is for — would otherwise have it
+                // wiped by the clear that came with the HUD's draw.
+                let clear = ClearValue::Color {
+                    r: self.config.clear[0],
+                    g: self.config.clear[1],
+                    b: self.config.clear[2],
+                    a: self.config.clear[3],
+                };
+                self.device.draw_to_window(
+                    size.0,
+                    size.1,
+                    Some(clear),
+                    &DrawCall {
+                        vertices: &[],
+                        indices: &[],
+                        viewport: Viewport::full(size.0, size.1),
+                        cull: CullMode::None,
+                    },
+                    &mua_math::Mat4::IDENTITY,
+                )?;
+
                 batch.clear();
                 let alpha = accumulator.as_secs_f32() / dt.max(f32::EPSILON);
                 {
@@ -315,38 +339,16 @@ impl App {
                     game.render(&mut ctx);
                 }
 
-                // The clear rides on the first window draw rather than being
-                // its own call: the default framebuffer has no texture handle,
-                // so `Device::clear` cannot address it at all.
-                let clear = ClearValue::Color {
-                    r: self.config.clear[0],
-                    g: self.config.clear[1],
-                    b: self.config.clear[2],
-                    a: self.config.clear[3],
-                };
-                if batch.is_empty() {
-                    // Nothing to draw, but the frame still has to be cleared,
-                    // or the window shows whatever was there before — which on
-                    // a double-buffered surface is two frames ago.
-                    self.device.draw_to_window(
-                        size.0,
-                        size.1,
-                        Some(clear),
-                        &DrawCall {
-                            vertices: &[],
-                            indices: &[],
-                            viewport: Viewport::full(size.0, size.1),
-                            cull: CullMode::None,
-                        },
-                        &mua_math::Mat4::IDENTITY,
-                    )?;
-                } else {
+                // The HUD goes on last and does **not** clear, so whatever
+                // the game drew is still there underneath it.
+                if !batch.is_empty() {
                     quads_counter.add(batch.quad_count() as u64);
                     let mvp = Camera2d::for_screen(size.0, size.1).matrix();
-                    self.device.draw_to_window_textured(
+                    // An overlay: no depth test, so the HUD is not occluded by
+                    // whatever the game drew in front of its plane.
+                    self.device.draw_overlay_textured(
                         size.0,
                         size.1,
-                        Some(clear),
                         &DrawCall {
                             vertices: batch.vertices(),
                             indices: batch.indices(),
